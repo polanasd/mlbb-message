@@ -1,10 +1,17 @@
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B0B14">
+<meta name="description" content="MLBB Message — сообщество игроков Mobile Legends">
 <title>MLBB Message</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <style>
   :root {
     --bg: #0B0B14;
@@ -32,6 +39,7 @@
   a { color: inherit; text-decoration: none; }
   ul { list-style: none; }
   button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
   .app {
     display: grid;
     grid-template-columns: 260px 1fr 320px;
@@ -63,6 +71,8 @@
     font-size: 11px; font-weight: 700; background: #E74C3C; color: #fff;
   }
   .badge--new { background: var(--accent-2); font-size: 10px; letter-spacing: 0.5px; }
+
+  /* ===== САЙДБАР ===== */
   .sidebar {
     position: sticky; top: 20px; display: flex; flex-direction: column; gap: 20px;
     height: calc(100vh - 40px); overflow-y: auto; padding-right: 4px;
@@ -99,11 +109,14 @@
   .promo h3 { font-size: 15px; margin-bottom: 6px; }
   .promo p { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
   .promo .btn { width: 100%; }
+
+  /* ===== ОСНОВНАЯ ЧАСТЬ ===== */
   .main { display: flex; flex-direction: column; gap: var(--gap); }
   .page { display: none; flex-direction: column; gap: var(--gap); }
   .page--active { display: flex; }
   .placeholder { text-align: center; padding: 60px 20px; color: var(--text-muted); }
   .placeholder h2 { color: #fff; margin-bottom: 8px; font-size: 20px; }
+
   .hero {
     border-radius: var(--radius); padding: 28px;
     background:
@@ -116,6 +129,7 @@
   .hero__features { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); }
   .hero__features li { display: flex; align-items: center; gap: 6px; }
   .hero__features li::before { content: '✔'; color: var(--accent-2); }
+
   .cta {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     border-radius: var(--radius); padding: 18px 22px;
@@ -124,6 +138,7 @@
   }
   .cta h2 { font-size: 18px; margin-bottom: 2px; }
   .cta p { font-size: 13px; color: var(--text-muted); }
+
   .filters { display: flex; gap: 8px; flex-wrap: wrap; }
   .filter {
     padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;
@@ -134,6 +149,7 @@
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff; border-color: transparent;
   }
+
   .players { display: flex; flex-direction: column; gap: 12px; }
   .player-card {
     display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center;
@@ -144,7 +160,7 @@
   .player-card:hover { border-color: rgba(157,78,221,0.5); transform: translateY(-1px); }
   .player-card__avatar {
     width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
-    border: 2px solid var(--accent-2);
+    border: 2px solid var(--accent-2); background: var(--panel-2);
   }
   .player-card__info h3 { font-size: 15px; margin-bottom: 3px; }
   .player-card__meta { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
@@ -156,6 +172,7 @@
     background: rgba(46,204,113,0.15); color: var(--success);
   }
   .player-card__side .btn { font-size: 13px; padding: 8px 14px; }
+
   .insight-banner {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     padding: 18px 22px; border-radius: var(--radius);
@@ -164,18 +181,21 @@
   }
   .insight-banner h3 { font-size: 16px; display: flex; align-items: center; gap: 8px; }
   .insight-banner p { font-size: 13px; color: var(--text-muted); }
+
+  /* ===== ПРАВАЯ ПАНЕЛЬ ===== */
   .rightbar { display: flex; flex-direction: column; gap: var(--gap); position: sticky; top: 20px; }
   .profile-card { text-align: center; padding: 20px; }
   .profile-card__avatar {
     width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
     border: 3px solid var(--accent-2); box-shadow: 0 0 24px var(--accent-glow);
-    margin-bottom: 12px;
+    margin-bottom: 12px; background: var(--panel-2);
   }
   .profile-card h3 { font-size: 16px; }
   .profile-card__rank { font-size: 12px; color: var(--accent-2); margin-top: 4px; }
   .profile-card__stars { font-size: 13px; margin-top: 6px; color: #F1C40F; }
+
   .insight h3 { font-size: 15px; margin-bottom: 12px; }
-  .radar-chart { height: 200px; margin-bottom: 12px; }
+  .radar-chart { height: 200px; margin-bottom: 12px; position: relative; }
   .insight .btn { width: 100%; margin-bottom: 16px; }
   .strengths h4, .weaknesses h4 {
     font-size: 12px; color: var(--text-muted); margin-bottom: 8px;
@@ -184,6 +204,7 @@
   .strengths ul, .weaknesses ul { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
   .strengths li::before { content: '✔ '; color: var(--success); }
   .weaknesses li::before { content: '! '; color: var(--warning); }
+
   .tournament {
     text-align: center; padding: 20px;
     background:
@@ -193,7 +214,9 @@
   .tournament h3 { font-size: 16px; margin-bottom: 6px; }
   .tournament p { font-size: 12px; color: var(--text-muted); }
   .tournament__timer { margin-top: 10px; font-size: 14px; font-weight: 700; color: #F1C40F; }
+
   .bottom-nav { display: none; }
+
   @media (max-width: 1100px) {
     .app { grid-template-columns: 220px 1fr; }
     .rightbar { display: none; }
@@ -235,6 +258,7 @@
 
 <div class="app">
 
+  <!-- ЛЕВЫЙ САЙДБАР -->
   <aside class="sidebar">
     <div class="logo">
       <div class="logo__mark">⚔️</div>
@@ -260,8 +284,10 @@
     </div>
   </aside>
 
+  <!-- ЦЕНТР -->
   <main class="main">
 
+    <!-- СТРАНИЦА: ГЛАВНАЯ -->
     <section class="page page--active" id="page-home">
       <section class="hero">
         <h1>MLBB Message</h1>
@@ -291,7 +317,7 @@
 
       <section class="players">
         <article class="player-card" data-type="rating">
-          <img class="player-card__avatar" src="https://i.pravatar.cc/100?img=12" alt="ShadowKiller">
+          <img class="player-card__avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%237B2CBF'/%3E%3Ctext x='50' y='62' font-size='44' text-anchor='middle' fill='white' font-family='Arial'%3ESK%3C/text%3E%3C/svg%3E" alt="ShadowKiller">
           <div class="player-card__info">
             <h3>ShadowKiller 👑</h3>
             <p class="player-card__meta">Мифическая слава • 🇷🇺 Россия • 2 мин. назад</p>
@@ -305,7 +331,7 @@
         </article>
 
         <article class="player-card" data-type="classic">
-          <img class="player-card__avatar" src="https://i.pravatar.cc/100?img=32" alt="SakuraMLBB">
+          <img class="player-card__avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%239D4EDD'/%3E%3Ctext x='50' y='62' font-size='44' text-anchor='middle' fill='white' font-family='Arial'%3ESM%3C/text%3E%3C/svg%3E" alt="SakuraMLBB">
           <div class="player-card__info">
             <h3>SakuraMLBB</h3>
             <p class="player-card__meta">Мифическая • 🇷🇺 Россия • 3 мин. назад</p>
@@ -319,7 +345,7 @@
         </article>
 
         <article class="player-card" data-type="fast">
-          <img class="player-card__avatar" src="https://i.pravatar.cc/100?img=59" alt="RageQuit">
+          <img class="player-card__avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%235B2CBF'/%3E%3Ctext x='50' y='62' font-size='44' text-anchor='middle' fill='white' font-family='Arial'%3ERQ%3C/text%3E%3C/svg%3E" alt="RageQuit">
           <div class="player-card__info">
             <h3>RageQuit</h3>
             <p class="player-card__meta">Легенда • 🇷🇺 Россия • 5 мин. назад</p>
@@ -342,6 +368,7 @@
       </section>
     </section>
 
+    <!-- СТРАНИЦА: ПОИСК -->
     <section class="page" id="page-search">
       <section class="cta">
         <div>
@@ -361,7 +388,7 @@
 
       <section class="players">
         <article class="player-card" data-type="tournament">
-          <img class="player-card__avatar" src="https://i.pravatar.cc/100?img=15" alt="ProPlayer">
+          <img class="player-card__avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%233A1A7A'/%3E%3Ctext x='50' y='62' font-size='40' text-anchor='middle' fill='white' font-family='Arial'%3EPX%3C/text%3E%3C/svg%3E" alt="ProPlayer">
           <div class="player-card__info">
             <h3>ProPlayer_X</h3>
             <p class="player-card__meta">Мифическая слава • 🇷🇺 Россия • 1 мин. назад</p>
@@ -374,7 +401,7 @@
           </div>
         </article>
         <article class="player-card" data-type="rating">
-          <img class="player-card__avatar" src="https://i.pravatar.cc/100?img=22" alt="NightOwl">
+          <img class="player-card__avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%234B0082'/%3E%3Ctext x='50' y='62' font-size='44' text-anchor='middle' fill='white' font-family='Arial'%3ENO%3C/text%3E%3C/svg%3E" alt="NightOwl">
           <div class="player-card__info">
             <h3>NightOwl</h3>
             <p class="player-card__meta">Легенда • 🇷🇺 Россия • 6 мин. назад</p>
@@ -389,6 +416,7 @@
       </section>
     </section>
 
+    <!-- ЗАГЛУШКИ -->
     <section class="page" id="page-communities">
       <div class="placeholder"><h2>👥 Сообщества</h2><p>Здесь будут сообщества и группы игроков.</p></div>
     </section>
@@ -410,9 +438,10 @@
 
   </main>
 
+  <!-- ПРАВАЯ ПАНЕЛЬ -->
   <aside class="rightbar">
     <div class="panel profile-card">
-      <img class="profile-card__avatar" src="https://i.pravatar.cc/150?img=68" alt="HEBIDS">
+      <img class="profile-card__avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%237B2CBF'/%3E%3Ctext x='50' y='62' font-size='40' text-anchor='middle' fill='white' font-family='Arial'%3EHB%3C/text%3E%3C/svg%3E" alt="HEBIDS">
       <h3>HEBIDS 👑</h3>
       <p class="profile-card__rank">Мифическая слава</p>
       <p class="profile-card__stars">⭐ 102</p>
@@ -452,6 +481,7 @@
 
 </div>
 
+<!-- НИЖНЯЯ НАВИГАЦИЯ -->
 <nav class="bottom-nav">
   <a class="bottom-nav__item bottom-nav__item--active" data-page="home">🏠<span>Главная</span></a>
   <a class="bottom-nav__item" data-page="communities">👥<span>Сообщества</span></a>
@@ -461,6 +491,7 @@
 </nav>
 
 <script>
+  // ===== ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ =====
   const pages = document.querySelectorAll('.page');
   const navItems = document.querySelectorAll('[data-page]');
 
@@ -485,6 +516,7 @@
     });
   });
 
+  // ===== ФИЛЬТРЫ =====
   document.querySelectorAll('.filters').forEach(group => {
     group.addEventListener('click', (e) => {
       const btn = e.target.closest('.filter');
@@ -504,38 +536,51 @@
     });
   });
 
-  const ctx = document.getElementById('radarChart').getContext('2d');
-  new Chart(ctx, {
-    type: 'radar',
-    data: {
-      labels: ['Фарм', 'Агрессия', 'Адаптация', 'Командная игра', 'Стратегия'],
-      datasets: [{
-        label: 'Player Insight',
-        data: [75, 85, 80, 90, 70],
-        backgroundColor: 'rgba(157, 78, 221, 0.25)',
-        borderColor: '#9D4EDD',
-        borderWidth: 2,
-        pointBackgroundColor: '#9D4EDD',
-        pointBorderColor: '#fff',
-        pointRadius: 3
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        r: {
-          angleLines: { color: 'rgba(255,255,255,0.08)' },
-          grid: { color: 'rgba(255,255,255,0.08)' },
-          pointLabels: { color: '#A0A0B0', font: { size: 10 } },
-          ticks: { display: false },
-          suggestedMin: 0,
-          suggestedMax: 100
+  // ===== ГРАФИК (с защитой от отсутствия Chart.js) =====
+  (function initChart() {
+    const canvas = document.getElementById('radarChart');
+    if (!canvas) return;
+
+    if (typeof Chart === 'undefined') {
+      // Chart.js не загрузился — показываем заглушку
+      canvas.parentElement.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#A0A0B0;font-size:12px;text-align:center;padding:10px;">График недоступен<br>(нет подключения к интернету)</div>';
+      return;
+    }
+
+    const ctx = canvas.getContext('2d');
+    new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: ['Фарм', 'Агрессия', 'Адаптация', 'Командная игра', 'Стратегия'],
+        datasets: [{
+          label: 'Player Insight',
+          data: [75, 85, 80, 90, 70],
+          backgroundColor: 'rgba(157, 78, 221, 0.25)',
+          borderColor: '#9D4EDD',
+          borderWidth: 2,
+          pointBackgroundColor: '#9D4EDD',
+          pointBorderColor: '#fff',
+          pointRadius: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          r: {
+            angleLines: { color: 'rgba(255,255,255,0.08)' },
+            grid: { color: 'rgba(255,255,255,0.08)' },
+            pointLabels: { color: '#A0A0B0', font: { size: 10 } },
+            ticks: { display: false },
+            suggestedMin: 0,
+            suggestedMax: 100
+          }
         }
       }
-    }
-  });
+    });
+  })();
 </script>
 </body>
 </html>
